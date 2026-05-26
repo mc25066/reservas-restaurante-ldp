@@ -87,5 +87,7 @@ def calendar_day_orm_a_dict(orm: CalendarDayORM) -> dict[str, object]:
         "fecha": orm.fecha,
         "cerrado": bool(orm.cerrado),
         "nota": orm.nota,
-        "mesas_deshabilitadas": json.loads(orm.mesas_deshabilitadas) if orm.mesas_deshabilitadas else None,
+        "mesas_deshabilitadas": (
+            json.loads(orm.mesas_deshabilitadas) if orm.mesas_deshabilitadas else None
+        ),
     }

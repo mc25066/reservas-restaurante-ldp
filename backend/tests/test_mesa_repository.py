@@ -1,7 +1,7 @@
 """Pruebas del SqlAlchemyMesaRepository."""
 
-from reservas_app.models.mappers import mesa_dto_a_orm
 from reservas_app.models import Mesa
+from reservas_app.models.mappers import mesa_dto_a_orm
 from reservas_app.repositories.mesa_repo import SqlAlchemyMesaRepository
 
 
