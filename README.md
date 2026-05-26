@@ -3,6 +3,8 @@
 Backend FastAPI + frontend SvelteKit para gestionar reservas de un restaurante.
 
 > **Nota:** La CLI original fue retirada. El archivo `~/.reservas-restaurante/reservas.json` ya no se usa.
+>
+> **Nota:** Las carpetas `version-pseint/` y `version-python-cli/` son versiones legadas de referencia y no forman parte del sistema ejecutable actual.
 
 ## Requisitos
 
@@ -17,8 +19,10 @@ Arranca **backend y frontend** a la vez. El proxy de Vite reenvía `/api` y `/he
 
 ```bash
 cd backend
+# Si moviste/renombraste el repo y ves "bad interpreter", recrea el entorno:
+# rm -rf .venv
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn reservas_app.main:app --reload --port 8000
 ```
@@ -103,9 +107,10 @@ reservas-restaurante/
 ├── backend/              # FastAPI, SQLAlchemy, Alembic
 ├── frontend/             # SvelteKit 2 + TypeScript
 ├── deploy/nginx/         # Config nginx para Docker
+├── docs/                 # Documentación del proyecto
 ├── docker-compose.yml    # Stack nginx + backend + frontend
-├── pseint/               # Legado PSeInt (referencia)
-└── version-python/       # Script Python monolítico anterior (referencia)
+├── version-pseint/       # Legado PSeInt (referencia, no ejecutable)
+└── version-python-cli/   # Legado Python CLI (referencia, no ejecutable)
 ```
 
 ## CI

@@ -18,7 +18,7 @@ export function getRestaurant(fetchFn: typeof fetch) {
 
 export function updateRestaurant(
 	fetchFn: typeof fetch,
-	data: Partial<Pick<RestaurantConfig, 'nombre' | 'max_reservas_por_dia' | 'capacidad_maxima_grupo'>>
+	data: Partial<Pick<RestaurantConfig, 'nombre' | 'direccion' | 'acepta_reservas_externas'>>
 ) {
 	return apiFetch<RestaurantConfig>(fetchFn, '/api/v1/onboarding/restaurant', {
 		method: 'PUT',

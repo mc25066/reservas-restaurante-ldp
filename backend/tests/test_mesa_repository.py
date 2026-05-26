@@ -1,6 +1,7 @@
 """Pruebas del SqlAlchemyMesaRepository."""
 
 from reservas_app.models import Mesa
+from reservas_app.models.mappers import mesa_dto_a_orm
 from reservas_app.repositories.mesa_repo import SqlAlchemyMesaRepository
 
 
@@ -32,3 +33,9 @@ def test_reemplazar_sobrescribe_layout_previo(db_session):
     cargadas = repo.listar()
     assert len(cargadas) == 1
     assert cargadas[0].numero == 5
+
+
+def test_mesa_dto_a_orm_preserva_etiquetas_vacias():
+    orm = mesa_dto_a_orm(Mesa(numero=1, capacidad=2, etiquetas=[]), restaurant_id=1)
+
+    assert orm.etiquetas == "[]"

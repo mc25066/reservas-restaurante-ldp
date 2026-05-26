@@ -27,6 +27,8 @@ class RestaurantORM(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     nombre: Mapped[str] = mapped_column(Text, nullable=False)
+    direccion: Mapped[str | None] = mapped_column(Text, nullable=True)
+    acepta_reservas_externas: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     max_reservas_por_dia: Mapped[int] = mapped_column(Integer, nullable=False, default=25)
     capacidad_maxima_grupo: Mapped[int] = mapped_column(Integer, nullable=False, default=10)
     onboarding_completado: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
@@ -54,6 +56,8 @@ class MesaORM(Base):
     capacidad: Mapped[int] = mapped_column(Integer, nullable=False)
     pos_x: Mapped[float | None] = mapped_column(Float, nullable=True)
     pos_y: Mapped[float | None] = mapped_column(Float, nullable=True)
+    turnos_config: Mapped[str | None] = mapped_column(Text, nullable=True)
+    etiquetas: Mapped[str | None] = mapped_column(Text, nullable=True)
     tenant_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
 
     __table_args__ = (
@@ -91,6 +95,7 @@ class CalendarDayORM(Base):
     fecha: Mapped[str] = mapped_column(String(10), nullable=False)
     cerrado: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     nota: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mesas_deshabilitadas: Mapped[str | None] = mapped_column(Text, nullable=True)
     tenant_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     __table_args__ = (
