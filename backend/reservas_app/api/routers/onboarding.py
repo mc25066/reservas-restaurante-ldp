@@ -60,6 +60,8 @@ def actualizar_restaurant(
     try:
         data = service.actualizar_restaurant(
             nombre=body.nombre,
+            direccion=body.direccion,
+            acepta_reservas_externas=body.acepta_reservas_externas,
             max_reservas_por_dia=body.max_reservas_por_dia,
             capacidad_maxima_grupo=body.capacidad_maxima_grupo,
         )
@@ -86,6 +88,8 @@ def guardar_mesas(
             capacidad=m.capacidad,
             pos_x=m.pos_x,
             pos_y=m.pos_y,
+            turnos_config=list(m.turnos_config) if m.turnos_config is not None else None,
+            etiquetas=list(m.etiquetas),
         )
         for m in body.mesas
     ]

@@ -29,7 +29,8 @@ class PublicBookingService:
         return {
             "nombre": restaurant.nombre,
             "capacidad_maxima_grupo": restaurant.capacidad_maxima_grupo,
-            "acepta_reservas": bool(restaurant.onboarding_completado),
+            "acepta_reservas": bool(restaurant.onboarding_completado)
+            and bool(restaurant.acepta_reservas_externas),
         }
 
     def consultar_disponibilidad(self, fecha: date, personas: int) -> dict[str, object]:

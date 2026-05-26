@@ -6,6 +6,8 @@ export const TURNOS: { value: TurnoApi; label: string }[] = [
 	{ value: 'NOCHE', label: 'Noche' }
 ];
 
+const TURNO_ORDER = new Map<TurnoApi, number>(TURNOS.map((turno, index) => [turno.value, index]));
+
 const fechaLarga = new Intl.DateTimeFormat('es-ES', {
 	weekday: 'long',
 	day: 'numeric',
@@ -38,7 +40,12 @@ export function groupReservasByDate(reservas: Reserva[]): Map<string, Reserva[]>
 		map.set(reserva.fecha, list);
 	}
 	for (const list of map.values()) {
-		list.sort((a, b) => a.turno.localeCompare(b.turno) || a.numero_mesa - b.numero_mesa);
+		list.sort(
+			(a, b) =>
+				(TURNO_ORDER.get(a.turno) ?? Number.MAX_SAFE_INTEGER) -
+					(TURNO_ORDER.get(b.turno) ?? Number.MAX_SAFE_INTEGER) ||
+				a.numero_mesa - b.numero_mesa
+		);
 	}
 	return map;
 }

@@ -1,5 +1,6 @@
 """Lógica de negocio del onboarding inicial del restaurante."""
 
+import json
 from datetime import date
 
 from sqlalchemy import select
@@ -55,6 +56,8 @@ class OnboardingService:
         return {
             "id": restaurant.id,
             "nombre": restaurant.nombre,
+            "direccion": restaurant.direccion,
+            "acepta_reservas_externas": bool(restaurant.acepta_reservas_externas),
             "max_reservas_por_dia": restaurant.max_reservas_por_dia,
             "capacidad_maxima_grupo": restaurant.capacidad_maxima_grupo,
             "onboarding_completado": bool(restaurant.onboarding_completado),
@@ -64,6 +67,8 @@ class OnboardingService:
         self,
         *,
         nombre: str | None = None,
+        direccion: str | None = None,
+        acepta_reservas_externas: bool | None = None,
         max_reservas_por_dia: int | None = None,
         capacidad_maxima_grupo: int | None = None,
     ) -> dict[str, object]:
@@ -72,6 +77,10 @@ class OnboardingService:
             if not nombre.strip():
                 raise ValorInvalidoError("El nombre del restaurante no puede estar vacío.")
             restaurant.nombre = nombre.strip()
+        if direccion is not None:
+            restaurant.direccion = direccion.strip() or None
+        if acepta_reservas_externas is not None:
+            restaurant.acepta_reservas_externas = acepta_reservas_externas
         if max_reservas_por_dia is not None:
             if max_reservas_por_dia < 1:
                 raise ValorInvalidoError("max_reservas_por_dia debe ser ≥ 1.")
@@ -146,18 +155,20 @@ class OnboardingService:
             row = self._session.scalar(stmt)
             cerrado = bool(item.get("cerrado", False))
             nota = item.get("nota")
+            mesa_desh = item.get("mesas_deshabilitadas")
             if row is None:
                 row = CalendarDayORM(
                     restaurant_id=self._restaurant_id,
                     fecha=fecha_str,
                 )
                 self._session.add(row)
-            if not cerrado and not nota:
+            if not cerrado and not nota and not mesa_desh:
                 if row.id is not None:
                     self._session.delete(row)
                 continue
             row.cerrado = cerrado
             row.nota = str(nota) if nota is not None else None
+            row.mesas_deshabilitadas = json.dumps(mesa_desh) if mesa_desh else None
         self._session.commit()
         return self.listar_calendario()
 
@@ -195,6 +206,8 @@ class OnboardingService:
             "capacidad": mesa.capacidad,
             "pos_x": mesa.pos_x,
             "pos_y": mesa.pos_y,
+            "turnos_config": mesa.turnos_config,
+            "etiquetas": mesa.etiquetas if mesa.etiquetas else [],
         }
 
     @staticmethod

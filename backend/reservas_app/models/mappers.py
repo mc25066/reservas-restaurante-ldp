@@ -1,5 +1,6 @@
 """Mapeo entre DTOs de dominio y modelos ORM."""
 
+import json
 from datetime import date
 
 from reservas_app.models import Mesa, Reserva, Turno
@@ -26,6 +27,8 @@ def mesa_orm_a_dto(orm: MesaORM) -> Mesa:
         capacidad=orm.capacidad,
         pos_x=orm.pos_x,
         pos_y=orm.pos_y,
+        turnos_config=json.loads(orm.turnos_config) if orm.turnos_config else None,
+        etiquetas=json.loads(orm.etiquetas) if orm.etiquetas else [],
     )
 
 
@@ -36,6 +39,8 @@ def mesa_dto_a_orm(dto: Mesa, restaurant_id: int) -> MesaORM:
         capacidad=dto.capacidad,
         pos_x=dto.pos_x,
         pos_y=dto.pos_y,
+        turnos_config=json.dumps(dto.turnos_config) if dto.turnos_config is not None else None,
+        etiquetas=json.dumps(dto.etiquetas) if dto.etiquetas is not None else None,
     )
 
 
@@ -82,4 +87,5 @@ def calendar_day_orm_a_dict(orm: CalendarDayORM) -> dict[str, object]:
         "fecha": orm.fecha,
         "cerrado": bool(orm.cerrado),
         "nota": orm.nota,
+        "mesas_deshabilitadas": json.loads(orm.mesas_deshabilitadas) if orm.mesas_deshabilitadas else None,
     }

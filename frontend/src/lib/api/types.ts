@@ -46,6 +46,8 @@ export interface OnboardingEstado {
 export interface RestaurantConfig {
 	id: number;
 	nombre: string;
+	direccion: string | null;
+	acepta_reservas_externas: boolean;
 	max_reservas_por_dia: number;
 	capacidad_maxima_grupo: number;
 	onboarding_completado: boolean;
@@ -56,6 +58,8 @@ export interface MesaConfig {
 	capacidad: number;
 	pos_x: number | null;
 	pos_y: number | null;
+	turnos_config: TurnoApi[] | null;
+	etiquetas: string[];
 }
 
 export interface TurnoConfig {
@@ -65,10 +69,16 @@ export interface TurnoConfig {
 	hora_fin: string | null;
 }
 
+export interface MesaDeshabilitada {
+	mesa_numero: number;
+	turnos: TurnoApi[];
+}
+
 export interface CalendarDayConfig {
 	fecha: string;
 	cerrado: boolean;
 	nota: string | null;
+	mesas_deshabilitadas: MesaDeshabilitada[] | null;
 }
 
 export interface CompletarOnboardingResponse {
